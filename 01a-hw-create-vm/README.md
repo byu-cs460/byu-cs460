@@ -240,10 +240,10 @@ might need to adapt these instructions.
      (At the prompt "Should non-superusers be able to capture packets?" (for
      `wireshark`), select "No".  We will handle that with the next step.)
 
-     ```
-     sudo apt install git tmux vim build-essential make
-     sudo apt install wireshark tcpdump iptables
-     sudo apt install python3-{scapy,pip} virtualenv
+     ```bash
+     sudo apt install git tmux vim build-essential make \
+         wireshark tcpdump iptables swaks curl \
+         python3-scapy python3-pip virtualenv
      ```
 
      Next run the following to give `tcpdump`, `wireshark`, and `dumpcap`
