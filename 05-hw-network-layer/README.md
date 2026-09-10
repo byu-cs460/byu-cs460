@@ -362,7 +362,7 @@ if you sort the packet capture by time, by clicking on the "Time" header.
 For questions 23 and 24, run the following from `h1` to send a single ICMP echo
 request/reply between `h1` and `h2`:
 
-```
+```bash
 # h1$
 ping -c 1 -W 1 10.0.1.2
 ```
@@ -380,7 +380,7 @@ description of the cause of the ICMP error that was sent.
 
 Command:
 
-```
+```bash
 ping -c 1 -W 1 -t 3 10.0.1.2
 ```
 
@@ -391,7 +391,7 @@ ping -c 1 -W 1 -t 3 10.0.1.2
 
 Command:
 
-```
+```bash
 ping -c 1 -W 1 10.0.1.4
 ```
 
@@ -400,7 +400,7 @@ ping -c 1 -W 1 10.0.1.4
 
 Command:
 
-```
+```bash
 ping -c 1 -W 1 10.0.3.1
 ```
 
@@ -409,7 +409,7 @@ ping -c 1 -W 1 10.0.3.1
 
 Command:
 
-```
+```bash
 echo foo | nc -u 10.0.1.2 1234
 ```
 
@@ -422,7 +422,7 @@ echo foo | nc -u 10.0.1.2 1234
 Run the following command from `h1`, which, sends an ICMP echo request of size
 1448 (payload 1440 + eight-byte ICMP header) to 10.0.1.2:
 
-```
+```bash
 ping -c 1 -W 1 -s 1440 -M dont 10.0.1.2
 ```
 
