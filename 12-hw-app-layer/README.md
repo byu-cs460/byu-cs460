@@ -168,7 +168,7 @@ provide a brief but specific explanation.
 
  1. Revert to your backup of `/etc/hosts`:
 
-    ```
+    ```bash
     sudo mv /etc/hosts{.bak,}
     ```
 
@@ -311,7 +311,7 @@ This part is an exercise to help you understand SMTP.
  1. Install swaks (Swiss Army Knife SMTP) and aiosmtpd, a python-based SMTP
     server. Run the following to install these packages:
 
-    ```
+    ```bash
     sudo apt install swaks python3-aiosmtpd
     ```
 
