@@ -57,9 +57,10 @@ Run the following commands on host `a` to show its network interface
 configuration, IP forwarding table, and ARP table:
 
 ```bash
-a$ ip addr 2> /dev/null
-a$ ip route
-a$ ip neigh
+# a$
+ip addr 2> /dev/null
+ip route
+ip neigh
 ```
 
 (The `2> /dev/null` simply redirects standard error, which is noisy due to
@@ -101,7 +102,8 @@ going to a router first (i.e., the "next hop").
 Now run the following command on `a` to send a single packet from `a` to `b`:
 
 ```bash
-a$ ping -c 1 -W 1 10.0.0.2
+# a$
+ping -c 1 -W 1 10.0.0.2
 ```
 
 Look at the Wireshark window, and sort by "Time".
@@ -133,7 +135,8 @@ Look at the Wireshark window, and sort by "Time".
 Re-run the `ip neigh` command to see the new state of `a`'s ARP table:
 
 ```bash
-a$ ip neigh
+# a$
+ip neigh
 ```
 
  10. Which entries are now in `a`'s ARP table?
@@ -142,7 +145,8 @@ a$ ip neigh
 Now run the following command on `a` to send a single packet from `a` to `c`:
 
 ```bash
-a$ ping -c 1 -W 1 10.0.1.2
+# a$
+ping -c 1 -W 1 10.0.1.2
 ```
 
 (The `-c` option tells `ping` to send just one packet, and the `-W` option
@@ -198,7 +202,8 @@ paragraphs to set run the default forwarding entry for host `a`.
 Again run the following command on `a` to send a single packet from `a` to `c`:
 
 ```bash
-a$ ping -c 1 -W 1 10.0.1.2
+# a$
+ping -c 1 -W 1 10.0.1.2
 ```
 
  13. Consider the very first (in terms of time) frame sent from `r1` on
@@ -220,9 +225,10 @@ a$ ping -c 1 -W 1 10.0.1.2
 
 Run the `ip neigh` command on `r1` to see the state of its ARP table:
 
- ```bash
- r1$ ip neigh
- ```
+```bash
+# r1$
+ip neigh
+```
 
  17. Which entries are in `r1`'s ARP table?
 
@@ -236,7 +242,8 @@ outside its subnet, including the ping response to `a`.
 Again run the following command on `a` to send a single packet from `a` to `c`:
 
 ```bash
-a$ ping -c 1 -W 1 10.0.1.2
+# a$
+ping -c 1 -W 1 10.0.1.2
 ```
 
  19. Was the ping successful?  That is, did `a` get a response?  Hint: at this
@@ -245,7 +252,8 @@ a$ ping -c 1 -W 1 10.0.1.2
 Run the following command on `a` to send a single packet from `a` to `e`:
 
 ```bash
-a$ ping -c 1 -W 1 10.0.3.2
+# a$
+ping -c 1 -W 1 10.0.3.2
 ```
 
  20. Was the ping successful?  That is, did `a` get a response?
@@ -282,7 +290,8 @@ using `ip route del`.
 Run the following command on `a` to send a single packet from `a` to `e`:
 
 ```bash
-a$ ping -c 1 -W 1 10.0.3.2
+# a$
+ping -c 1 -W 1 10.0.3.2
 ```
 
  21. Was the ping successful?  That is, did `a` get a response?  Hint: it
@@ -296,7 +305,8 @@ you send a datagram from `a` to destination `8.8.8.8`?  Answer the question to
 yourself before testing it.  Then run the following to actually test it:
 
 ```bash
-a$ ping -c 1 -W 1 8.8.8.8
+# a$
+ping -c 1 -W 1 8.8.8.8
 ```
 
  22. What happened with the ICMP echo request?
@@ -353,7 +363,8 @@ For questions 23 and 24, run the following from `h1` to send a single ICMP echo
 request/reply between `h1` and `h2`:
 
 ```
-h1$ ping -c 1 -W 1 10.0.1.2
+# h1$
+ping -c 1 -W 1 10.0.1.2
 ```
 
  23. What is the TTL reported by `ping`?
@@ -370,7 +381,7 @@ description of the cause of the ICMP error that was sent.
 Command:
 
 ```
-h1$ ping -c 1 -W 1 -t 3 10.0.1.2
+ping -c 1 -W 1 -t 3 10.0.1.2
 ```
 
 (Note that `-t` sets the starting TTL)
@@ -381,7 +392,7 @@ h1$ ping -c 1 -W 1 -t 3 10.0.1.2
 Command:
 
 ```
-h1$ ping -c 1 -W 1 10.0.1.4
+ping -c 1 -W 1 10.0.1.4
 ```
 
  27. Which device sent the ICMP message?
@@ -390,7 +401,7 @@ h1$ ping -c 1 -W 1 10.0.1.4
 Command:
 
 ```
-h1$ ping -c 1 -W 1 10.0.3.1
+ping -c 1 -W 1 10.0.3.1
 ```
 
  29. Which device sent the ICMP message?
@@ -399,7 +410,7 @@ h1$ ping -c 1 -W 1 10.0.3.1
 Command:
 
 ```
-h1$ echo foo | nc -u 10.0.1.2 1234
+echo foo | nc -u 10.0.1.2 1234
 ```
 
 (This command uses the `nc` (netcat) command to send a single UDP datagram
@@ -412,7 +423,7 @@ Run the following command from `h1`, which, sends an ICMP echo request of size
 1448 (payload 1440 + eight-byte ICMP header) to 10.0.1.2:
 
 ```
-h1$ ping -c 1 -W 1 -s 1440 -M dont 10.0.1.2
+ping -c 1 -W 1 -s 1440 -M dont 10.0.1.2
 ```
 
 It is probably easiest to analyze the packets with Wireshark's "reassembly"
